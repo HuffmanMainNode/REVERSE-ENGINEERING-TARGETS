@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humn-targets"
+version = "0.1.0"
+description = "Local-first registry and validator for authorized reverse-engineering research targets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "License selection pending; see STATUS.md." }
+authors = [{ name = "HuffmanMainNode" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+humn-targets = "humn_targets.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
