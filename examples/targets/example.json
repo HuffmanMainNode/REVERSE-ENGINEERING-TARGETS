@@ -1,0 +1,27 @@
+{
+  "target_id": "T-0001",
+  "name": "Example documented capability",
+  "capability": "A narrowly defined capability described by public technical documentation.",
+  "user_problem": "Users need an independently maintainable implementation of this documented behavior.",
+  "status": "proposed",
+  "research_basis": "Illustrative record only; replace with a real, rights-reviewed proposal.",
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/",
+      "access_basis": "Public standards documentation.",
+      "checked_on": "2026-12-31"
+    }
+  ],
+  "evidence": [
+    {
+      "label": "documented",
+      "claim": "The standards body publishes public technical specifications.",
+      "basis": "Public website; no specific target implementation is claimed."
+    }
+  ],
+  "boundaries": {
+    "authorization_reviewed": true,
+    "prohibited_materials_excluded": true,
+    "notes": "Example data only; not a substitute for target-specific review."
+  }
+}
