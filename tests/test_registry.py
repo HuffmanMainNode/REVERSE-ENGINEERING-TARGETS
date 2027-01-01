@@ -36,3 +36,49 @@ def test_requires_evidence_basis():
 def test_rejects_empty_source_list():
     record = valid_record(); record["sources"] = []
     assert any("non-empty array" in error for error in validate_record(record))
+
+
+import json
+import pytest
+from humn_targets.registry import RecordError, load_record
+
+
+@pytest.mark.parametrize("url", [
+    "javascript:alert(1)",
+    "file:///etc/passwd",
+    "//example.org/path",
+    "https://user:pass@example.org/private",
+    "https://example.org:bad/path",
+    "https:///missing-host",
+    "not a url",
+    " https://example.org/",
+])
+def test_rejects_malformed_or_unsafe_source_urls(url):
+    record = valid_record()
+    record["sources"][0]["url"] = url
+    assert any(".url must be an absolute HTTP(S)" in error for error in validate_record(record))
+
+
+@pytest.mark.parametrize("checked_on", [
+    "2026-13-01", "2026-02-30", "31-12-2026", "yesterday", "", None, []
+])
+def test_rejects_invalid_source_calendar_dates(checked_on):
+    record = valid_record()
+    record["sources"][0]["checked_on"] = checked_on
+    assert any(".checked_on must be a valid ISO 8601" in error for error in validate_record(record))
+
+
+def test_accepts_valid_source_calendar_date():
+    assert validate_record(valid_record()) == []
+
+
+def test_load_record_rejects_symlink(tmp_path):
+    target = tmp_path / "actual.json"
+    target.write_text(json.dumps(valid_record()), encoding="utf-8")
+    link = tmp_path / "linked.json"
+    try:
+        link.symlink_to(target)
+    except (OSError, NotImplementedError):
+        pytest.skip("Symlink creation is unavailable for this runner.")
+    with pytest.raises(RecordError, match="symbolic link"):
+        load_record(link)
