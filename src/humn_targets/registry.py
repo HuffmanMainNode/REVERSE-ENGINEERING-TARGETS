@@ -30,7 +30,12 @@ def load_record(path: str | Path) -> dict[str, Any]:
     if record_path.is_symlink():
         raise RecordError("refusing to read a symbolic link record")
     try:
-        raw = record_path.read_bytes()
+        if not record_path.is_file():
+            raise RecordError("record path must be a regular file")
+        with record_path.open("rb") as stream:
+            raw = stream.read(MAX_RECORD_BYTES + 1)
+    except RecordError:
+        raise
     except OSError as exc:
         raise RecordError(f"cannot read record: {exc}") from exc
     if len(raw) > MAX_RECORD_BYTES:
