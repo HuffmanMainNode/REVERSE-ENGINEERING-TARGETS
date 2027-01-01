@@ -19,11 +19,14 @@
 - Release artifact signing.
 
 ## Verification
-CI is configured for Ubuntu and Python 3.11. A passing result will be recorded only after the workflow is observed in GitHub Actions.
+CI is configured for Ubuntu and Windows with Python 3.11–3.13. Record a passing result only after the exact workflow run is observed.
+
+## License
+MIT. See [LICENSE](LICENSE). Third-party code and data must retain their original licensing and attribution.
 
 ## Remaining work
 - Add batch registry operations and duplicate-ID detection.
 - Publish a formal schema and compatibility tests.
 - Add deterministic export and registry integrity checks.
-- Select and document a project license.
 - Validate installation from a clean environment.
+- Publish versioned source and wheel artifacts with checksums after exact-tag CI passes.
