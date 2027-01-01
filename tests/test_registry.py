@@ -82,3 +82,18 @@ def test_load_record_rejects_symlink(tmp_path):
         pytest.skip("Symlink creation is unavailable for this runner.")
     with pytest.raises(RecordError, match="symbolic link"):
         load_record(link)
+
+
+def test_load_record_rejects_duplicate_json_keys(tmp_path):
+    path = tmp_path / "duplicate.json"
+    path.write_text('{"target_id":"T-0001","target_id":"T-0002"}', encoding="utf-8")
+    with pytest.raises(RecordError, match="duplicate JSON object key"):
+        load_record(path)
+
+
+def test_load_record_rejects_oversized_json(tmp_path):
+    from humn_targets.registry import MAX_RECORD_BYTES
+    path = tmp_path / "large.json"
+    path.write_bytes(b" " * (MAX_RECORD_BYTES + 1))
+    with pytest.raises(RecordError, match="byte limit"):
+        load_record(path)
