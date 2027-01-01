@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Local-first registry and validator for authorized reverse-engineering research targets"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "License selection pending; see STATUS.md." }
+license = { text = "MIT" }
 authors = [{ name = "HuffmanMainNode" }]
 dependencies = []
 
