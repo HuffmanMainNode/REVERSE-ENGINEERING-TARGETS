@@ -59,7 +59,7 @@ Sources:
 
 ## 3. HRI baseline at the start of this study
 
-The first public implementation slice now being proposed for review contains:
+The first public implementation slice is now merged into HRI's default branch (PR #4, merge commit `9d1b434e7da3308b321266643e020202caf6b936`). It contains:
 
 - Rust local-file intake and streaming SHA-256.
 - Bounded prefix signature identification.
@@ -68,7 +68,7 @@ The first public implementation slice now being proposed for review contains:
 - Python CLI commands: `inspect`, `elf-info`, and `pe-info`.
 - Versioned JSON output, tests, Linux/Windows CI, dependency/license checks, and SBOM generation.
 
-It does **not** yet implement instruction decoding, disassembly, function discovery, xrefs, call graphs, CFGs, decompilation, debugging, dynamic analysis, a sandbox, or a benchmark corpus. The first slice is artifact intake, not a reverse-engineering engine.
+It does **not** yet implement instruction decoding, disassembly, function discovery, xrefs, call graphs, CFGs, decompilation, debugging, dynamic analysis, a sandbox, or a benchmark corpus. The first slice is artifact intake, not a reverse-engineering engine. See HRI's [decoder-engine evaluation](https://github.com/HuffmanMainNode/Huffman-Reverse-Intelligence/blob/main/docs/DECODER-ENGINE-EVALUATION.md): Capstone is selected for a feature-gated integration spike, but is not yet integrated.
 
 ## 4. Proposed architecture
 
