@@ -28,6 +28,10 @@ python -m pip install -e ".[test]"
 python -m pytest
 ```
 
+## Active study target
+
+- [T-0002 — Accessible multi-engine binary analysis workbench](docs/T-0002-BINARY-ANALYSIS-WORKBENCH.md) — researching public capabilities across IDA Pro, Ghidra, and Rizin; HRI is the independent implementation workstream. The target record is not a claim of product parity or a completed reconstruction.
+
 ## Lifecycle
 `proposed → assessing → researching → building → validating → released`
 
