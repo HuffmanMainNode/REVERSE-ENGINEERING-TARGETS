@@ -1,0 +1,62 @@
+{
+  "target_id": "T-0002",
+  "name": "Accessible multi-engine binary analysis workbench",
+  "capability": "A local-first workflow for read-only artifact intake, format and architecture identification, disassembly, cross-references, control-flow analysis, optional decompilation, scripting, headless automation, and reproducible evidence export.",
+  "user_problem": "Advanced binary analysis workflows can require expensive commercial licenses, specialized hardware, multiple disconnected tools, and significant expertise. Independent developers and small research teams need a transparent, self-hostable workflow built from interoperable and properly licensed components.",
+  "status": "researching",
+  "research_basis": "Public official product documentation and public open-source project documentation for IDA Pro, Ghidra, and Rizin. The objective is an independent implementation of useful capabilities and interoperable workflows, not copying proprietary code, private data, protected assets, or license-restricted components.",
+  "sources": [
+    {
+      "url": "https://hex-rays.com/ida-pro",
+      "access_basis": "Public official product documentation describing IDA Pro disassembly, decompilation, debugging, scripting, headless and library workflows, supported processor families, and license tiers.",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "url": "https://docs.hex-rays.com/getting-started/basic-usage",
+      "access_basis": "Public official documentation describing binary loading, autoanalysis, processor support, IDB analysis databases, and plan-dependent decompiler availability.",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
+      "access_basis": "Public Ghidra repository and project documentation; Ghidra is an Apache-2.0 software reverse-engineering framework with disassembly, decompilation, graphing, scripting, and extensibility.",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "url": "https://rizin.re/",
+      "access_basis": "Public Rizin project documentation describing a free and open-source reverse-engineering framework and the Cutter GUI.",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "url": "https://book.rizin.re/src/introduction/overview.html",
+      "access_basis": "Public Rizin handbook describing its command-line analysis, disassembly, debugger, scripting, and related utilities.",
+      "checked_on": "2027-01-01"
+    }
+  ],
+  "evidence": [
+    {
+      "label": "documented",
+      "claim": "IDA Pro publicly documents an integrated disassembler, decompiler, debugger, scripting interfaces, headless workflows, and multiple license tiers.",
+      "basis": "Hex-Rays official product and user documentation: https://hex-rays.com/ida-pro and https://docs.hex-rays.com/getting-started/basic-usage. These are vendor statements, not independent performance verification."
+    },
+    {
+      "label": "documented",
+      "claim": "Ghidra publicly provides an extensible software reverse-engineering framework with disassembly, decompilation, graphing, scripting, and Apache-2.0 licensing.",
+      "basis": "NationalSecurityAgency/ghidra public repository: https://github.com/NationalSecurityAgency/ghidra."
+    },
+    {
+      "label": "documented",
+      "claim": "Rizin publicly provides a free and open-source reverse-engineering framework with command-line disassembly and debugger capabilities.",
+      "basis": "Rizin project site and handbook: https://rizin.re/ and https://book.rizin.re/src/introduction/overview.html."
+    },
+    {
+      "label": "hypothesis",
+      "claim": "A modular workbench integrating independently licensed parsers, decoders, graph analysis, and optional external engines can reduce setup and workflow barriers without requiring proprietary implementation code.",
+      "basis": "Research hypothesis. Requires prototype implementation, dependency/license review, and reproducible user-workflow evaluation."
+    }
+  ],
+  "boundaries": {
+    "authorization_reviewed": true,
+    "prohibited_materials_excluded": true,
+    "notes": "Research is limited to public documentation, properly licensed source, synthetic fixtures, owned artifacts, and explicitly authorized samples. No access-control bypass, DRM circumvention, credential extraction, confidential-source acquisition, or redistribution of proprietary assets. This dossier does not authorize testing third-party systems."
+  }
+}
