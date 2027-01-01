@@ -84,7 +84,6 @@ def validate_record(record: dict[str, Any]) -> list[str]:
                 errors.append(f"sources[{i}].checked_on must be a valid ISO 8601 calendar date (YYYY-MM-DD)")
             if not isinstance(source.get("access_basis"), str) or not source["access_basis"].strip():
                 errors.append(f"sources[{i}].access_basis must be a non-empty string")
-            # URL and date fields were validated above; access_basis is checked separately.
     evidence = record.get("evidence")
     if not isinstance(evidence, list):
         errors.append("evidence must be an array")
