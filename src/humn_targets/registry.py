@@ -10,21 +10,36 @@ from typing import Any
 STATUSES = {"proposed", "assessing", "researching", "building", "validating", "released", "paused", "closed"}
 EVIDENCE_LABELS = {"verified", "documented", "hypothesis", "blocked"}
 TARGET_ID = re.compile(r"^T-[0-9]{4,}$")
+MAX_RECORD_BYTES = 1_048_576
 REQUIRED = {"target_id", "name", "capability", "user_problem", "status", "research_basis", "sources", "evidence"}
 
 class RecordError(ValueError):
     """Raised when a target record cannot be read or parsed."""
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise RecordError(f"duplicate JSON object key: {key!r}")
+        result[key] = value
+    return result
+
 
 def load_record(path: str | Path) -> dict[str, Any]:
     record_path = Path(path)
     if record_path.is_symlink():
         raise RecordError("refusing to read a symbolic link record")
     try:
-        raw = record_path.read_text(encoding="utf-8")
-    except (OSError, UnicodeError) as exc:
+        raw = record_path.read_bytes()
+    except OSError as exc:
         raise RecordError(f"cannot read record: {exc}") from exc
+    if len(raw) > MAX_RECORD_BYTES:
+        raise RecordError(f"record exceeds {MAX_RECORD_BYTES} byte limit")
     try:
-        value = json.loads(raw)
+        text = raw.decode("utf-8", errors="strict")
+        value = json.loads(text, object_pairs_hook=_unique_object)
+    except UnicodeError as exc:
+        raise RecordError("record must be valid UTF-8") from exc
     except json.JSONDecodeError as exc:
         raise RecordError(f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}") from exc
     if not isinstance(value, dict):
