@@ -1,7 +1,9 @@
 """Validation and loading for target research records."""
 from __future__ import annotations
 import json
+import os
 import re
+import stat
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -29,17 +31,36 @@ def load_record(path: str | Path) -> dict[str, Any]:
     record_path = Path(path)
     if record_path.is_symlink():
         raise RecordError("refusing to read a symbolic link record")
+    descriptor = -1
     try:
-        if not record_path.is_file():
+        flags = os.O_RDONLY
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        descriptor = os.open(record_path, flags)
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode):
             raise RecordError("record path must be a regular file")
-        with record_path.open("rb") as stream:
+        if before.st_size > MAX_RECORD_BYTES:
+            raise RecordError(f"record exceeds {MAX_RECORD_BYTES} byte limit")
+        with os.fdopen(descriptor, "rb", closefd=True) as stream:
+            descriptor = -1
             raw = stream.read(MAX_RECORD_BYTES + 1)
+            after = os.fstat(stream.fileno())
+        if len(raw) > MAX_RECORD_BYTES:
+            raise RecordError(f"record exceeds {MAX_RECORD_BYTES} byte limit")
+        if (
+            after.st_size != before.st_size
+            or len(raw) != after.st_size
+            or after.st_mtime_ns != before.st_mtime_ns
+        ):
+            raise RecordError("record changed while being read")
     except RecordError:
         raise
     except OSError as exc:
         raise RecordError(f"cannot read record: {exc}") from exc
-    if len(raw) > MAX_RECORD_BYTES:
-        raise RecordError(f"record exceeds {MAX_RECORD_BYTES} byte limit")
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
     try:
         text = raw.decode("utf-8", errors="strict")
         value = json.loads(text, object_pairs_hook=_unique_object)
