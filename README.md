@@ -33,7 +33,7 @@ python -m pytest
 
 A record may also be `paused` or `closed`. Status is descriptive metadata, not proof.
 
-See [docs/SCHEMA.md](docs/SCHEMA.md), [SECURITY.md](SECURITY.md), and [STATUS.md](STATUS.md). This is an initial working local validator, not a complete intelligence platform or security certification.
+See [docs/SCHEMA.md](docs/SCHEMA.md), [SECURITY.md](SECURITY.md), and [STATUS.md](STATUS.md). This is an initial working local validator, not a complete intelligence platform or security certification.\n\n## License and distribution\n\nMIT. See [LICENSE](LICENSE). The CI pipeline builds source and wheel distributions, checks package metadata, installs the built wheel, and uploads SHA-256 checksums. A successful Actions artifact is not a permanent GitHub Release; version tags and release notes remain a maintainer-controlled publication step.
 
 ## Related work
 - [REVERSE-ENGINEER-EVERYTHING](https://github.com/HuffmanMainNode/REVERSE-ENGINEER-EVERYTHING) — public campaign and nominations.
